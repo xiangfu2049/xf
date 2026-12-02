@@ -6,4 +6,6 @@ typedef struct UTF8Char {
     char buf[5];
 } UTF8Char;
 
+UTF8Char xf_codepoint_to_utf8(unsigned int codepoint);
+
 #endif
