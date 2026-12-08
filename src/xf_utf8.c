@@ -7,13 +7,22 @@ UTF8Char xf_codepoint_to_utf8(unsigned int codepoint) {
         result.buf[0] = (char)codepoint;
     } else if (codepoint <= 0x7FF) {
         result.len = 2;
+        result.buf[0] = codepoint >> 6 & 0b00011111 | 0b11000000;
+        result.buf[1] = codepoint & 0b00111111 | 0b10000000;
     } else if (codepoint <= 0xFFFF) {
         if (0xD800 <= codepoint && codepoint <= 0xDFFF) {
             return result;
         }
         result.len = 3;
+        result.buf[0] = codepoint >> 12 & 0b00001111 | 0b11100000;
+        result.buf[1] = codepoint >> 6 & 0b00111111 | 0b10000000;
+        result.buf[2] = codepoint & 0b00111111 | 0b10000000;
     } else if (codepoint <= 0x10FFFF) {
         result.len = 4;
+        result.buf[0] = codepoint >> 18 & 0b00000111 | 0b11110000;
+        result.buf[1] = codepoint >> 12 & 0b00111111 | 0b10000000;
+        result.buf[2] = codepoint >> 6 & 0b00111111 | 0b10000000;
+        result.buf[3] = codepoint & 0b00111111 | 0b10000000;
     }
     return result;
 }
