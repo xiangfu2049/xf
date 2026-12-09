@@ -68,6 +68,9 @@ CodePoint xf_next_codepoint(const char* buf, int len) {
         if (codepoint < 0x800 || codepoint > 0xFFFF) {
             return result;
         }
+        if (0xD800 <= codepoint && codepoint <= 0xDFFF) {
+            return result;
+        }
         result.len = count;
         result.codepoint = codepoint;
     } else if ((byte1 & 0b11111000) == 0b11110000) {

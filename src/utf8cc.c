@@ -27,6 +27,11 @@ int main(int argc, char** argv) {
     }
     rewind(file);
     size_t buffer_size = (size_t)size;
+    if (buffer_size == 0) {
+        fclose(file);
+        printf("<%s> is an empty file\n", filename);
+        return 1;
+    }
     char* buffer = (char*)malloc(buffer_size);
     if (buffer == NULL) {
         fclose(file);
@@ -46,8 +51,7 @@ int main(int argc, char** argv) {
         index += cp.len;
     }
     printf("UTF-8 character count of <%s>: %d\n", filename, utf8_char_count);
-    for (size_t i = 0; i < count; i++) {
-    }
     free(buffer);
+    fclose(file);
     return 0;
 }
