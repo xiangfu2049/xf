@@ -34,6 +34,18 @@ int main(int argc, char** argv) {
         return 1;
     }
     size_t count = fread(buffer, 1, buffer_size, file);
+    int utf8_char_count = 0;
+    size_t index = 0;
+    while (index < count) {
+        CodePoint cp = xf_next_codepoint(buffer + index, count - index);
+        if (cp.len < 1) {
+            utf8_char_count = -1;
+            break;
+        }
+        utf8_char_count += 1;
+        index += cp.len;
+    }
+    printf("UTF-8 character count of <%s>: %d\n", filename, utf8_char_count);
     for (size_t i = 0; i < count; i++) {
     }
     free(buffer);

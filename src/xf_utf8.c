@@ -29,5 +29,64 @@ UTF8Char xf_codepoint_to_utf8(unsigned int codepoint) {
 
 CodePoint xf_next_codepoint(const char* buf, int len) {
     CodePoint result = {};
+    if (len < 1) {
+        return result;
+    }
+    char byte1 = buf[0];
+    if ((byte1 & 0b10000000) == 0) {
+        result.len = 1;
+        result.codepoint = byte1;
+    } else if ((byte1 & 0b11100000) == 0b11000000) {
+        int count = 2;
+        if (len < count) {
+            return result;
+        }
+        int codepoint = (byte1 & 0b00011111) << 6;
+        for (int i = 1; i < count; i++) {
+            if ((buf[i] & 0b11000000) != 0b10000000) {
+                return result;
+            }
+            codepoint |= ((buf[i] & 0b00111111) << 6 * (count - 1 - i));
+        }
+        if (codepoint < 0x80 || codepoint > 0x7FF) {
+            return result;
+        }
+        result.len = count;
+        result.codepoint = codepoint;
+    } else if ((byte1 & 0b11110000) == 0b11100000) {
+        int count = 3;
+        if (len < count) {
+            return result;
+        }
+        int codepoint = (byte1 & 0b00001111) << 12;
+        for (int i = 1; i < count; i++) {
+            if ((buf[i] & 0b11000000) != 0b10000000) {
+                return result;
+            }
+            codepoint |= ((buf[i] & 0b00111111) << 6 * (count - 1 - i));
+        }
+        if (codepoint < 0x800 || codepoint > 0xFFFF) {
+            return result;
+        }
+        result.len = count;
+        result.codepoint = codepoint;
+    } else if ((byte1 & 0b11111000) == 0b11110000) {
+        int count = 4;
+        if (len < count) {
+            return result;
+        }
+        int codepoint = (byte1 & 0b00000111) << 18;
+        for (int i = 1; i < count; i++) {
+            if ((buf[i] & 0b11000000) != 0b10000000) {
+                return result;
+            }
+            codepoint |= ((buf[i] & 0b00111111) << 6 * (count - 1 - i));
+        }
+        if (codepoint < 0x10000 || codepoint > 0x10FFFF) {
+            return result;
+        }
+        result.len = count;
+        result.codepoint = codepoint;
+    }
     return result;
 }
