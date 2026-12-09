@@ -26,3 +26,8 @@ UTF8Char xf_codepoint_to_utf8(unsigned int codepoint) {
     }
     return result;
 }
+
+CodePoint xf_next_codepoint(const char* buf, int len) {
+    CodePoint result = {};
+    return result;
+}
