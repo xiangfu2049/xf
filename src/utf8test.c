@@ -23,8 +23,15 @@ void xf_next_codepoint_test() {
     }
 }
 
+void half_block_test() {
+    UTF8Char upper_half_block = xf_codepoint_to_utf8(9600);
+    UTF8Char lower_half_block = xf_codepoint_to_utf8(9604);
+    printf("%s%s\n", upper_half_block.buf, lower_half_block.buf);
+}
+
 int main(int argc, char** argv) {
     setup();
     xf_next_codepoint_test();
+    half_block_test();
     return 0;
 }
