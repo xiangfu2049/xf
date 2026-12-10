@@ -1,6 +1,11 @@
 #include "xf_utf8.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+
+#define ENCODING_UNKNOWN 0
+#define ENCODING_UTF8 1
+#define ENCODING_UTF8_BOM 2
 
 int main(int argc, char** argv) {
     if (argc == 1) {
@@ -40,6 +45,7 @@ int main(int argc, char** argv) {
     }
     size_t count = fread(buffer, 1, buffer_size, file);
     int utf8_char_count = 0;
+    bool utf8_bom_detected = false;
     size_t index = 0;
     while (index < count) {
         CodePoint cp = xf_next_codepoint(buffer + index, count - index);
@@ -47,9 +53,28 @@ int main(int argc, char** argv) {
             utf8_char_count = -1;
             break;
         }
-        utf8_char_count += 1;
+        if (index == 0 && cp.codepoint == 65279) {
+            utf8_bom_detected = true;
+        } else {
+            utf8_char_count += 1;
+        }
         index += cp.len;
     }
+    int encoding = 0;
+    const char* encoding_str = "";
+    if (utf8_char_count > 0) {
+        if (!utf8_bom_detected) {
+            encoding = ENCODING_UTF8;
+            encoding_str = "UTF-8";
+        } else {
+            encoding = ENCODING_UTF8_BOM;
+            encoding_str = "UTF-8 with BOM";
+        }
+    } else {
+        encoding = ENCODING_UNKNOWN;
+        encoding_str = "Unknown";
+    }
+    printf("Encoding of <%s>: %s\n", filename, encoding_str);
     printf("UTF-8 character count of <%s>: %d\n", filename, utf8_char_count);
     free(buffer);
     fclose(file);
