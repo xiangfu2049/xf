@@ -1,5 +1,14 @@
 #include "xf_utf8.h"
 
+/*
+  UTF-8 (8-bit Unicode Transformation Format)
+  Code point <-> UTF-8
+  U+0000 - U+007F:     0xxxxxxx
+  U+0080 - U+07FF:     110xxxxx 10xxxxxx
+  U+0800 - U+FFFF:     1110xxxx 10xxxxxx 10xxxxxx
+  U+010000 - U+10FFFF: 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
+*/
+
 UTF8Char xf_codepoint_to_utf8(unsigned int codepoint) {
     UTF8Char result = {};
     if (codepoint <= 0x7F) {
