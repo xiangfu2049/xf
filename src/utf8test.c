@@ -1,17 +1,18 @@
 #include "xf_utf8.h"
 #include <stdio.h>
 #include <string.h>
+
 #ifdef _WIN32
 #include <Windows.h>
 #endif
 
-void setup() {
+static void setup() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
 #endif
 }
 
-void xf_next_codepoint_test() {
+static void xf_next_codepoint_test() {
     int codepoint = 128516;
     const char* buf = "😄";
     size_t len = strlen(buf);
@@ -23,7 +24,7 @@ void xf_next_codepoint_test() {
     }
 }
 
-void half_block_test() {
+static void half_block_test() {
     UTF8Char upper_half_block = xf_codepoint_to_utf8(9600);
     UTF8Char lower_half_block = xf_codepoint_to_utf8(9604);
     printf("%s%s\n", upper_half_block.buf, lower_half_block.buf);
