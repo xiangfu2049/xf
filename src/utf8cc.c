@@ -44,6 +44,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     size_t count = fread(buffer, 1, buffer_size, file);
+    int byte_count = (int)size;
     int utf8_char_count = 0;
     bool utf8_bom_detected = false;
     size_t index = 0;
@@ -75,6 +76,7 @@ int main(int argc, char** argv) {
         encoding_str = "Unknown";
     }
     printf("Encoding of <%s>: %s\n", filename, encoding_str);
+    printf("Byte count of <%s>: %d\n", filename, byte_count);
     printf("UTF-8 character count of <%s>: %d\n", filename, utf8_char_count);
     free(buffer);
     fclose(file);

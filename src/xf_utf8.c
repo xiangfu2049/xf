@@ -102,3 +102,16 @@ CodePoint xf_next_codepoint(const char* buf, int len) {
     }
     return result;
 }
+
+bool xf_is_utf8_bom(const char* buf, size_t len) {
+    bool result = false;
+    if (len == 3) {
+        unsigned char a = buf[0];
+        unsigned char b = buf[1];
+        unsigned char c = buf[2];
+        if (a == 0b11101111 && b == 0b10111011 && c == 0b10111111) {
+            result = true;
+        }
+    }
+    return result;
+}
