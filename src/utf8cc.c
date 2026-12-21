@@ -1,4 +1,6 @@
 /*
+    output_name:
+        utf8cc
     header_files:
         xf_utf8.h
     source_files:
