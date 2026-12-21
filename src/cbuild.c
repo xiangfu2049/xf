@@ -9,7 +9,7 @@ typedef struct FileData {
     uint64_t size;
 } FileData;
 
-FileData read_file_data(const char* filename) {
+static FileData read_file_data(const char* filename) {
     FileData result = {};
     FILE* file = fopen(filename, "rb");
     if (file == NULL) {

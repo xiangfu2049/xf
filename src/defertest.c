@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void defer_test() {
+static void defer_test() {
     char* buffer = (char*)malloc(100);
     if (buffer == NULL) {
         perror("malloc");
@@ -22,7 +22,7 @@ void defer_test() {
     puts("use buffer");
 }
 
-void defer_test2() {
+static void defer_test2() {
     printf("<p>");
     defer printf("</p>\n");
     defer printf("hello");
