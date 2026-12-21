@@ -30,6 +30,17 @@ FileData read_file_data(const char* filename) {
     }
     rewind(file);
     size_t buffer_size = (size_t)size;
+    if (buffer_size > 0) {
+        uint8_t* buffer = (uint8_t*)malloc(buffer_size);
+        if (buffer == NULL) {
+            fclose(file);
+            perror("malloc");
+            return result;
+        }
+        size_t count = fread(buffer, 1, buffer_size, file);
+        result.data = buffer;
+    }
+    fclose(file);
     result.is_valid = true;
     result.size = buffer_size;
     return result;
@@ -42,5 +53,10 @@ int main(int argc, char** argv) {
     }
     const char* filename = argv[1];
     FileData file_data = read_file_data(filename);
+    if (file_data.is_valid) {
+        if (file_data.size > 0) {
+            free(file_data.data);
+        }
+    }
     return 0;
 }
