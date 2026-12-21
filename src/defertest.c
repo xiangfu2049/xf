@@ -22,7 +22,15 @@ void defer_test() {
     puts("use buffer");
 }
 
+void defer_test2() {
+    printf("<p>");
+    defer printf("</p>\n");
+    defer printf("hello");
+    // output: <p>hello</p>
+}
+
 int main(int argc, char** argv) {
     defer_test();
+    defer_test2();
     return 0;
 }
