@@ -38,6 +38,12 @@ static FileData read_file_data(const char* filename) {
             return result;
         }
         size_t count = fread(buffer, 1, buffer_size, file);
+        if (count < buffer_size) {
+            fclose(file);
+            free(buffer);
+            perror("fread");
+            return result;
+        }
         result.data = buffer;
     }
     fclose(file);
