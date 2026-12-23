@@ -17,4 +17,7 @@ git repo info object.format
 
 本项目由 **享福科技** 开发并维护
 
+开发者：
+- xiangfu2049（享福科技创始人）
+
 Copyright (c) 2026 xiangfu-tech. All rights reserved.
