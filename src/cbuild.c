@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef struct FileData {
     bool is_valid;
@@ -61,6 +62,7 @@ int main(int argc, char** argv) {
     FileData file_data = read_file_data(filename);
     if (file_data.is_valid) {
         if (file_data.size > 0) {
+            const char* str = (char*)file_data.data;
             free(file_data.data);
         }
     }
