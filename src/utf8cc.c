@@ -59,7 +59,7 @@ int main(int argc, char** argv) {
     bool utf8_bom_detected = false;
     size_t index = 0;
     while (index < count) {
-        CodePoint cp = xf_next_codepoint(buffer + index, count - index);
+        XFCodePoint cp = xf_utf8_to_codepoint(buffer + index, count - index);
         if (cp.len < 1) {
             utf8_char_count = -1;
             break;

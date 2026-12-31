@@ -9,8 +9,8 @@
   U+010000 - U+10FFFF: 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
 */
 
-UTF8Char xf_codepoint_to_utf8(unsigned int codepoint) {
-    UTF8Char result = {};
+XFUTF8Char xf_codepoint_to_utf8(uint32_t codepoint) {
+    XFUTF8Char result = {};
     if (codepoint <= 0x7F) {
         result.len = 1;
         result.buf[0] = (char)codepoint;
@@ -36,8 +36,8 @@ UTF8Char xf_codepoint_to_utf8(unsigned int codepoint) {
     return result;
 }
 
-CodePoint xf_next_codepoint(const char* buf, int len) {
-    CodePoint result = {};
+XFCodePoint xf_utf8_to_codepoint(const char* buf, size_t len) {
+    XFCodePoint result = {};
     if (len < 1) {
         return result;
     }
