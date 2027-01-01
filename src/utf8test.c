@@ -1,3 +1,13 @@
+/*
+    output_name:
+        utf8test
+    header_files:
+        xf_utf8.h
+    source_files:
+        xf_utf8.c
+        utf8test.c
+*/
+
 #include "xf_utf8.h"
 #include <assert.h>
 #include <stdio.h>
