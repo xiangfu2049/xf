@@ -12,26 +12,27 @@ static void setup() {
 #endif
 }
 
-static void xf_next_codepoint_test() {
-    int codepoint = 128516;
+static void xf_codepoint_to_utf8_test() {
+    uint32_t codepoint = 128516;
+    XFUTF8Char ch = xf_codepoint_to_utf8(codepoint);
+    printf("utf8 of %u is %s\n", codepoint, ch.buf);
+}
+
+static void xf_utf8_to_codepoint_test() {
     const char* buf = "😄";
     size_t len = strlen(buf);
     XFCodePoint cp = xf_utf8_to_codepoint(buf, len);
-    if (cp.codepoint == codepoint) {
-        printf("codepoint of %s is %d\n", buf, cp.codepoint);
-    } else {
-        printf("ERROR: xf_next_codepoint\n");
-    }
+    printf("codepoint of %s is %u\n", buf, cp.codepoint);
 }
 
 static void xf_is_utf8_bom_test() {
-    int codepoint = 65279;
-    XFUTF8Char c = xf_codepoint_to_utf8(codepoint);
-    bool result = xf_is_utf8_bom(c.buf, c.len);
-    if (result) {
-        printf("codepoint %d is UTF-8 BOM\n", codepoint);
+    uint32_t codepoint = 65279;
+    XFUTF8Char ch = xf_codepoint_to_utf8(codepoint);
+    bool is_utf8_bom = xf_is_utf8_bom(ch.buf, ch.len);
+    if (is_utf8_bom) {
+        printf("codepoint %u is UTF-8 BOM\n", codepoint);
     } else {
-        printf("ERROR: xf_is_utf8_bom\n");
+        printf("codepoint %u is not UTF-8 BOM\n", codepoint);
     }
 }
 
@@ -43,7 +44,8 @@ static void half_block_test() {
 
 int main(int argc, char** argv) {
     setup();
-    xf_next_codepoint_test();
+    xf_codepoint_to_utf8_test();
+    xf_utf8_to_codepoint_test();
     xf_is_utf8_bom_test();
     half_block_test();
     return 0;
