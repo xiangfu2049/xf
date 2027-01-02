@@ -4,7 +4,8 @@ x64/
 *.vcxproj
 *.vcxproj.filters
 *.vcxproj.user
-a.out
 .DS_Store
+a.out
+httpserver
 utf8cc
 utf8test
