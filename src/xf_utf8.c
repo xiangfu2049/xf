@@ -103,6 +103,11 @@ XFCodePoint xf_utf8_to_codepoint(const char* buf, size_t len) {
     return result;
 }
 
+size_t xf_utf8_to_codepoint_count(const char* buf, size_t len) {
+    size_t result = 0;
+    return result;
+}
+
 bool xf_is_utf8_bom(const char* buf, size_t len) {
     bool result = false;
     if (len == 3) {

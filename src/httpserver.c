@@ -10,14 +10,19 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
+#ifndef _WIN32
 #include <arpa/inet.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#else
+#include <WinSock2.h>
+#endif
 
 typedef struct sockaddr sockaddr;
 typedef struct sockaddr_in sockaddr_in;
 
-void start_simple_http_server() {
+static void start_simple_http_server() {
+#ifndef _WIN32
     int server_fd = socket(AF_INET, SOCK_STREAM, 0);
     if (server_fd == -1) {
         perror("socket");
@@ -41,6 +46,8 @@ void start_simple_http_server() {
         return;
     }
     close(server_fd);
+#else
+#endif
 }
 
 int main(int argc, char** argv) {
