@@ -6,3 +6,5 @@ x64/
 *.vcxproj.user
 a.out
 .DS_Store
+utf8cc
+utf8test

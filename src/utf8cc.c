@@ -4,8 +4,10 @@
     header_files:
         xf_utf8.h
     source_files:
-        utf8cc.c
         xf_utf8.c
+        utf8cc.c
+    cc_command:
+        cc utf8cc.c xf_utf8.c -o utf8cc -std=c23
 */
 
 #include "xf_utf8.h"
